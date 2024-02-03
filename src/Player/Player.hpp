@@ -13,6 +13,16 @@ public:
     float acceleration;
     Vector2 velocity;
 
+    Player()
+    {
+        position.x = 400;
+        position.y = 300;
+        rotation = PI / 2.0;
+
+        acceleration = 100.0;
+        velocity = Vector2Zero();
+    }
+
 };
 
 #endif
