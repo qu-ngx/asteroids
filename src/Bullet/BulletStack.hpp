@@ -16,6 +16,18 @@ private:
     int topIndex;
     int stackSize;
     int capacity;
+    void increaseCapacity()
+    {
+        capacity *= 2;
+        Bullet *newStack = new Bullet[capacity];
+        for (int i = 0; i < stackSize; i++)
+        {
+            newStack[i] = bullets[i];
+        }
+        delete[] bullets;
+        bullets = newStack;
+    }
+
 public:
     Bullet *bullets;
     int bullet_count = 0;
