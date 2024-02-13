@@ -32,6 +32,14 @@ public:
     Bullet *bullets;
     int bullet_count = 0;
 
+    BulletStack()
+    {
+        capacity = MAX_BULLET_COUNT;
+        bullets = new Bullet[capacity];
+        topIndex = 0;
+        stackSize = 0;
+    }
+
 };
 
 #endif
