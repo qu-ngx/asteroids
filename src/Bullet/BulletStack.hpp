@@ -40,6 +40,11 @@ public:
         stackSize = 0;
     }
 
+    ~BulletStack()
+    {
+        delete[] bullets;
+    }
+
 };
 
 #endif
