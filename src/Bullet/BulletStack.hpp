@@ -45,6 +45,16 @@ public:
         delete[] bullets;
     }
 
+    void push(const Bullet &bullet)
+    {
+        if (stackSize == capacity)
+        {
+            increaseCapacity();
+        }
+        bullets[topIndex++] = bullet;
+        stackSize++;
+    }
+
 };
 
 #endif
