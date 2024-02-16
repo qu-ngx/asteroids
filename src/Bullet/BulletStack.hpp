@@ -55,6 +55,19 @@ public:
         stackSize++;
     }
 
+    Bullet pop()
+    {
+        if (stackSize == 0)
+        {
+            return Bullet(); // This will return a default-constructed card
+        }
+
+        Bullet poppedCard = bullets[stackSize - 1]; // Get the top card
+        stackSize--;                                // Update stackSize
+        return poppedCard;
+        return *bullets;
+    }
+
 };
 
 #endif
