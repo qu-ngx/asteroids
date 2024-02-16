@@ -68,6 +68,22 @@ public:
         return *bullets;
     }
 
+    Bullet *spawn_bullet()
+    {
+        for (size_t i = 0; i < capacity; i++)
+        {
+            if (bullets)
+            {
+                if (!bullets->dead)
+                    continue;
+                bullets->dead = false;
+                return bullets;
+            }
+            pop();
+        }
+        return NULL;
+    }
+
 };
 
 #endif
