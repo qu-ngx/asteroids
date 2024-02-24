@@ -84,6 +84,20 @@ public:
         return NULL;
     }
 
+    void draw_bullets()
+    {
+        for (size_t i = 0; i < capacity; i++)
+        {
+            Bullet bullet = *bullets;
+            if (bullets)
+            {
+                if (bullets->dead)
+                    continue;
+            }
+            DrawLineEx(bullet.position, Vector2Add(bullet.position, Vector2Scale(bullet.direction, -10)), 3.0f, WHITE);
+            pop();
+        }
+    }
 };
 
 #endif
