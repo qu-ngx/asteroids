@@ -20,6 +20,19 @@ class AsteroidList
 private:
     int capacity;
     int size;
+    void increaseCapacity()
+    {
+        int new_capacity = 2 * capacity;
+        Asteroid *new_array = new Asteroid[new_capacity]();
+        for (int i = 0; i < size; ++i)
+        {
+            new_array[i] = asteroids[i];
+        }
+        delete[] asteroids;
+        asteroids = new_array;
+        capacity = new_capacity;
+    }
+
 public:
     int asteroid_count = 0;
     Asteroid *asteroids;
