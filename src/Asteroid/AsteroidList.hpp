@@ -37,6 +37,13 @@ public:
     int asteroid_count = 0;
     Asteroid *asteroids;
 
+    AsteroidList()
+    {
+        capacity = 256; // Initial capacity
+        asteroids = new Asteroid[capacity]();
+        size = 0;
+    }
+
 
 };
 
