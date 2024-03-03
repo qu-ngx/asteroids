@@ -44,6 +44,11 @@ public:
         size = 0;
     }
 
+    ~AsteroidList()
+    {
+        delete[] asteroids;
+    }
+
 
 };
 
