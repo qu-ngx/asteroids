@@ -49,6 +49,20 @@ public:
         delete[] asteroids;
     }
 
+    void insert(Asteroid value, int index)
+    {
+        size++;
+        if (size == capacity)
+        {
+            increaseCapacity();
+        }
+        for (int i = size - 1; i >= index; i--)
+        {
+            asteroids[i + 1] = asteroids[i];
+        }
+        asteroids[index] = value;
+    }
+
 
 };
 
