@@ -63,6 +63,16 @@ public:
         asteroids[index] = value;
     }
 
+    void append(Asteroid value)
+    {
+        if (size == capacity)
+        {
+            increaseCapacity();
+        }
+        asteroids[size] = value;
+        size++;
+    }
+
 
 };
 
