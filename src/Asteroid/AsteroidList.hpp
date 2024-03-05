@@ -73,6 +73,12 @@ public:
         size++;
     }
 
+    void asteroid_die(int index)
+    {
+        asteroids[index] = asteroids[asteroid_count - 1];
+        asteroid_count--;
+    }
+
 
 };
 
