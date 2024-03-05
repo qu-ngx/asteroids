@@ -85,6 +85,31 @@ public:
     }
 
 
+    void draw_asteroids() {
+        Vector2 copy_positions[] = {
+          (Vector2) { 0.0f, 0.0f },
+          (Vector2) { - static_cast<float>(GetScreenWidth()), 0.0f },
+          (Vector2) { static_cast<float>(GetScreenWidth()), 0.0f },
+          (Vector2) { 0.0f, - static_cast<float>(GetScreenHeight()) },
+          (Vector2) { 0.0f, static_cast<float>(GetScreenHeight()) },
+        };
+
+        for (size_t i = 0; i < asteroid_count; i++)
+        {
+            Asteroid *asteroid = (asteroids + i);
+            // if (asteroid)
+            // {
+                for (int p = 0; p < asteroid->point_count - 1; ++p) {
+                  for (int j = 0; j < sizeof(copy_positions)/sizeof(copy_positions[0]); ++j) {
+                    Vector2 p1 = Vector2Add(asteroid->points[p] , asteroid->position);
+                    Vector2 p2 = Vector2Add(asteroid->points[p + 1], asteroid->position);
+                    DrawLineEx(Vector2Add(p1, copy_positions[j]), Vector2Add(p2, copy_positions[j]), 3.0, Color{175, 219, 245, 100});
+                  }
+                }
+            // }
+        }
+    }
+
 };
 
 #endif
