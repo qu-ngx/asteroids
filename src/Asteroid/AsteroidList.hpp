@@ -79,6 +79,11 @@ public:
         asteroid_count--;
     }
 
+    bool is_colliding_with_asteroids(Vector2 position , Asteroid *asteroid) {
+     Vector2 local_to_asteroid = Vector2Subtract(position, asteroid->position);
+     return CheckCollisionPointPoly(local_to_asteroid, asteroid->points, asteroid->point_count);
+    }
+
 
 };
 
