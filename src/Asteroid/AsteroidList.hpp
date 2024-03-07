@@ -144,6 +144,20 @@ public:
         return asteroid;
     }
 
+    void wrap_asteroid(Asteroid *asteroid) {
+      if (asteroid->position.x < 0) {
+        asteroid->position.x += GetScreenWidth();
+      } else if (asteroid->position.x >= GetScreenWidth()){
+        asteroid->position.x -= GetScreenWidth();
+      }
+
+      if (asteroid->position.y < 0) {
+        asteroid->position.y += GetScreenHeight();
+      } else if (asteroid->position.y >= GetScreenHeight()){
+        asteroid->position.y -= GetScreenHeight();
+      }
+    }
+
 };
 
 #endif
