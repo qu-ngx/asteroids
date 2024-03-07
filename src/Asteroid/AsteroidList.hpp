@@ -110,6 +110,40 @@ public:
         }
     }
 
+    Asteroid *spawn_asteroid(int x, int y, bool is_big)
+    {
+        if (asteroid_count >= MAX_ASTEROIDS_COUNT)
+            return NULL;
+
+        Asteroid *asteroid = (asteroids + asteroid_count);
+        asteroid_count++;
+
+        if (asteroid == NULL)
+            return NULL;
+
+        asteroid->position.x = x;
+        asteroid->position.y = y;
+
+        asteroid->is_big = is_big;
+
+        int sides = GetRandomValue(5, MAX_ASTEROIDS_VERTS - 1);
+        asteroid->point_count = sides + 1;
+        float r = is_big ? ASTEROIDS_BIG_WH : ASTEROIDS_SMALL_WH;
+
+        // Get the angles and the edges of the polygon
+        for (int i = 0; i < sides; ++i) {
+          asteroid->points[i].x = r * cosf(2.0f*PI*i/sides);
+          asteroid->points[i].y = r * sin(2.0f*PI*i/sides);
+
+          asteroid->points[i].x += (GetRandomValue(-100, 100) / 100.0) * 5.0f;
+          asteroid->points[i].y += (GetRandomValue(-100, 100) / 100.0) * 5.0f;
+        }
+
+        asteroid->points[sides] = asteroid->points[0];
+
+        return asteroid;
+    }
+
 };
 
 #endif
