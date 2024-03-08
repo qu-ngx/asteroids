@@ -158,6 +158,21 @@ public:
       }
     }
 
+    void asteroid_split(Asteroid *asteroid) {
+      if (asteroid->is_big) {
+          float velocity_magnitude = Vector2Length(asteroid->velocity);
+          for (int i = 0; i < 4; i ++) {
+            Asteroid *child_asteroid = spawn_asteroid(asteroid->position.x, asteroid->position.y, false);
+            if (child_asteroid == NULL) break;
+
+            Vector2 velocity = {0, - 1};
+            velocity = Vector2Rotate(velocity, (GetRandomValue(0, 100) / 100.0f) * PI * 2.0);
+            velocity = Vector2Scale(velocity, velocity_magnitude);
+            child_asteroid->velocity = velocity;
+          }
+        }
+      }
+
 };
 
 #endif
