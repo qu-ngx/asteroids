@@ -194,6 +194,13 @@ public:
         }
     }
 
+    void asteroid_reclaim(int index)
+    {
+        assert(index < asteroid_count && "should only be called on live asteroids");
+        asteroids[index] = asteroids[asteroid_count - 1];
+        asteroid_count--;
+    }
+
 };
 
 #endif
