@@ -201,6 +201,13 @@ public:
         asteroid_count--;
     }
 
+    void destroy_asteroids(int i)
+    {
+        Asteroid *asteroid = (asteroids + i);
+        // Boom animatio (To be added later)
+        asteroid_reclaim(i);
+    }
+
 };
 
 #endif
