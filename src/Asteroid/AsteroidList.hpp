@@ -208,6 +208,13 @@ public:
         asteroid_reclaim(i);
     }
 
+    void destroy_asteroids()
+    {
+        for (size_t i = 0; i < asteroid_count; i++)
+        {
+            destroy_asteroids(i);
+        }
+    }
 };
 
 #endif
