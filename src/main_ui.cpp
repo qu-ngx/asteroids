@@ -43,6 +43,11 @@ int main(int argc, char **argv)
 
         ClearBackground(BLACK);
         // Drawing out the player, bullets, asteroids
+        player.draw_player();
+        bulletstack.draw_bullets();
+        asteroidslist.draw_asteroids();
+
+        DrawText(TextFormat("Score: %d", score), 0, 0, 64, RED);
 
         EndDrawing();
     }
