@@ -57,6 +57,42 @@ int main(int argc, char **argv)
             }
         }
 
+        asteroid_spawn_sec -= GetFrameTime();
+        if (asteroid_spawn_sec < 0)
+        {
+            asteroid_spawn_sec = ASTEROID_SPAWN_SEC + asteroid_spawn_sec;
+            asteroidslist.spawnAll();
+        }
+
+        // Player update
+        float angle = Vector2Angle((Vector2){0, -1}, to_cursor);
+        player.rotation = angle;
+
+        if (Vector2Length(player.velocity) > MAX_PLAYER_VELOCITY)
+        {
+            player.velocity = Vector2Scale(Vector2Normalize(player.velocity), MAX_PLAYER_VELOCITY);
+        }
+
+        player.position = Vector2Add(Vector2Scale(player.velocity, GetFrameTime()), player.position);
+
+        if (player.position.x < 0)
+        {
+            player.position.x += GetScreenWidth();
+        }
+        else if (player.position.x >= GetScreenWidth())
+        {
+            player.position.x -= GetScreenWidth();
+        }
+
+        if (player.position.y < 0)
+        {
+            player.position.y += GetScreenHeight();
+        }
+        else if (player.position.y >= GetScreenHeight())
+        {
+            player.position.y -= GetScreenHeight();
+        }
+
         BeginDrawing();
 
         ClearBackground(BLACK);
