@@ -93,6 +93,56 @@ int main(int argc, char **argv)
             player.position.y -= GetScreenHeight();
         }
 
+        // Bullet update
+        for (size_t i = 0; i < MAX_BULLET_COUNT; i++)
+        {
+            Bullet *bullet = bulletstack.bullets;
+            if (bullet->dead)
+                continue;
+
+            Vector2 velocity = Vector2Scale(bullet->direction, BULLET_VELOCITY);
+            bullet->position = Vector2Add(bullet->position, Vector2Scale(velocity, GetFrameTime()));
+
+            if (bullet->position.x < -20 || bullet->position.x > GetScreenWidth() + 20 || bullet->position.y < -20 || bullet->position.y > GetScreenHeight() + 20)
+            {
+                bullet->dead = true;
+            }
+
+            if (bullet->dead)
+                continue;
+
+            for (size_t j = 0; j < asteroidslist.asteroid_count; j++)
+            {
+                Asteroid *asteroid = (asteroidslist.asteroids + j);
+
+                Rectangle asteroid_rect = asteroidslist.get_asteroid_bounds(asteroid);
+                if (!CheckCollisionPointRec(bullet->position, asteroid_rect))
+                    continue;
+
+                bullet->dead = true;
+
+                score++;
+
+                if (asteroid->is_big)
+                {
+                    float velocity_magnitude = Vector2Length(asteroid->velocity);
+                    for (int i = 0; i < 4; i++)
+                    {
+                        Asteroid *child_asteroid = asteroidslist.spawn_asteroid(asteroid->position.x, asteroid->position.y, false);
+                        if (child_asteroid == NULL)
+                            break;
+
+                        Vector2 velocity = {0, -1};
+                        velocity = Vector2Rotate(velocity, (GetRandomValue(0, 100) / 100.0f) * PI * 2.0);
+                        velocity = Vector2Scale(velocity, velocity_magnitude);
+                        child_asteroid->velocity = velocity;
+                    }
+                }
+                asteroidslist.asteroid_die(j);
+                break;
+            }
+        }
+
         BeginDrawing();
 
         ClearBackground(BLACK);
