@@ -143,6 +143,22 @@ int main(int argc, char **argv)
             }
         }
 
+        // Asteroid update
+        for (size_t i = 0; i < asteroidslist.asteroid_count; i++)
+        {
+            Asteroid *asteroid = (asteroidslist.asteroids + i);
+
+            asteroid->position = Vector2Add(asteroid->position, Vector2Scale(asteroid->velocity, GetFrameTime()));
+
+            Rectangle asteroid_bounds = asteroidslist.get_asteroid_bounds(asteroid);
+
+            if (CheckCollisionCircleRec(player.position, 5.0f, asteroid_bounds))
+                gameover = true;
+        }
+
+        if (gameover)
+            break;
+
         BeginDrawing();
 
         ClearBackground(BLACK);
