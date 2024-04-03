@@ -16,4 +16,22 @@ public:
     BulletStack bulletstack;
     AsteroidList asteroidslist;
 
+    Game()
+    {
+        score = 0;
+        asteroid_spawn_sec = ASTEROID_SPAWN_SEC;
+
+        for (int i = 0; i < MAX_BULLET_COUNT; i++)
+        {
+            Bullet bullet;
+            bulletstack.push(bullet);
+        }
+
+        for (int i = 0; i < MAX_ASTEROIDS_COUNT; i++)
+        {
+            Asteroid asteroid;
+            asteroidslist.append(asteroid);
+        }
+    }
+
 };
