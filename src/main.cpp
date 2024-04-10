@@ -1,0 +1,36 @@
+#include "lib/raylib.h"
+#include "lib/raymath.h"
+#include "Player/Player.hpp"
+#include "Bullet/Bullet.hpp"
+#include "Asteroid/AsteroidList.hpp"
+#include "Asteroid/Asteroid.hpp"
+#include "Bullet/Bullet.hpp"
+#include "Bullet/BulletStack.hpp"
+#include "game.hpp"
+
+bool gameover = false;
+
+bool simulate(Game *game)
+{
+
+    return gameover;
+}
+
+int main(int argc, char **argv)
+{
+    // Declare the player in the main game
+    Game game;
+    game.score = 0;
+
+    // Init the window
+    InitWindow(800, 600, "Asteroids by Quang D. Nguyen");
+    while (!WindowShouldClose())
+    {
+        BeginDrawing();
+
+        ClearBackground(Color{0, 34, 68, 100});
+        EndDrawing();
+    }
+
+    return 0;
+}
