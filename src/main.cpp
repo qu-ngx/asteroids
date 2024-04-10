@@ -12,6 +12,11 @@ bool gameover = false;
 
 bool simulate(Game *game)
 {
+    Player *player = &game->player;
+    Vector2 mouse_position = GetMousePosition();
+    Vector2 to_cursor = Vector2Subtract(mouse_position, player->position);
+    Vector2 player_dir = Vector2Normalize(to_cursor);
+
 
     return gameover;
 }
