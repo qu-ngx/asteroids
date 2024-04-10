@@ -24,8 +24,20 @@ int main(int argc, char **argv)
 
     // Init the window
     InitWindow(800, 600, "Asteroids by Quang D. Nguyen");
+
+    bool paused = false;
+
     while (!WindowShouldClose())
     {
+        if (!paused)
+        {
+            bool gameover = simulate(&game);
+            if (gameover)
+            {
+               game.asteroidslist.destroy_asteroids(); 
+            }
+        }
+
         BeginDrawing();
 
         ClearBackground(Color{0, 34, 68, 100});
