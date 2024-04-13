@@ -17,6 +17,16 @@ bool simulate(Game *game)
     Vector2 to_cursor = Vector2Subtract(mouse_position, player->position);
     Vector2 player_dir = Vector2Normalize(to_cursor);
 
+    if (!gameover) {
+      if (IsMouseButtonDown(MOUSE_BUTTON_RIGHT))
+      {
+          // TODO: make sure to cursor is not zero vector
+          float a = player->acceleration * GetFrameTime();
+          player->velocity = Vector2Add(Vector2Scale(player_dir, a), player->velocity);
+      }
+
+    }
+      
 
     return gameover;
 }
