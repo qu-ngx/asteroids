@@ -25,6 +25,15 @@ bool simulate(Game *game)
           player->velocity = Vector2Add(Vector2Scale(player_dir, a), player->velocity);
       }
 
+      if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+      {
+          Bullet *bullet = game->bulletstack.spawn_bullet();
+          if (bullet)
+          {
+              bullet->position = player->position;
+              bullet->direction = player_dir;
+          }
+      }
     }
       
 
