@@ -43,6 +43,17 @@ bool simulate(Game *game)
         game->asteroidslist.spawnAll();
     }
 
+    // Player update
+    float angle = Vector2Angle((Vector2){0, -1}, to_cursor);
+    player->rotation = angle;
+
+    if (Vector2Length(player->velocity) > MAX_PLAYER_VELOCITY)
+    {
+        player->velocity = Vector2Scale(Vector2Normalize(player->velocity), MAX_PLAYER_VELOCITY);
+    }
+
+    player->position = Vector2Add(Vector2Scale(player->velocity, GetFrameTime()), player->position);
+
 
     return gameover;
 }
