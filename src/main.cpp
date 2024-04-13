@@ -36,6 +36,13 @@ bool simulate(Game *game)
       }
     }
       
+    game->asteroid_spawn_sec -= GetFrameTime();
+    if (!gameover && game->asteroid_spawn_sec < 0)
+    {
+        game->asteroid_spawn_sec = ASTEROID_SPAWN_SEC + game->asteroid_spawn_sec;
+        game->asteroidslist.spawnAll();
+    }
+
 
     return gameover;
 }
