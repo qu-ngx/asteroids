@@ -110,6 +110,16 @@ bool simulate(Game *game)
         }
     }
 
+    // Asteroid update
+    for (size_t i = 0; i < game->asteroidslist.asteroid_count; i++)
+    {
+        Asteroid *asteroid = (game->asteroidslist.asteroids + i);
+
+
+        asteroid->position = Vector2Add(asteroid->position, Vector2Scale(asteroid->velocity, GetFrameTime()));
+
+        game->asteroidslist.wrap_asteroid(asteroid);
+    }
 
     return gameover;
 }
