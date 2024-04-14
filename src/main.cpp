@@ -54,6 +54,25 @@ bool simulate(Game *game)
 
     player->position = Vector2Add(Vector2Scale(player->velocity, GetFrameTime()), player->position);
 
+    // Wrap player
+    if (player->position.x < 0)
+    {
+        player->position.x += GetScreenWidth();
+    }
+    else if (player->position.x >= GetScreenWidth())
+    {
+        player->position.x -= GetScreenWidth();
+    }
+
+    if (player->position.y < 0)
+    {
+        player->position.y += GetScreenHeight();
+    }
+    else if (player->position.y >= GetScreenHeight())
+    {
+        player->position.y -= GetScreenHeight();
+    }
+
 
     return gameover;
 }
