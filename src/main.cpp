@@ -92,6 +92,22 @@ bool simulate(Game *game)
         if (bullet->dead)
             continue;
 
+        for (size_t j = 0; j < game->asteroidslist.asteroid_count; j++)
+        {
+            Asteroid *asteroid = (game->asteroidslist.asteroids + j);
+
+            bool bullet_in_asteroid = game->asteroidslist.is_colliding_with_asteroids(bullet->position, asteroid);
+            if (!bullet_in_asteroid)
+                continue;
+
+            bullet->dead = true;
+
+            game->score++;
+
+            game->asteroidslist.asteroid_split(asteroid);
+            game->asteroidslist.asteroid_die(j);
+            break;
+        }
     }
 
 
