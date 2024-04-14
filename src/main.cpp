@@ -73,6 +73,27 @@ bool simulate(Game *game)
         player->position.y -= GetScreenHeight();
     }
 
+    // Bullet update
+    for (size_t i = 0; i < MAX_BULLET_COUNT; i++)
+    {
+        Bullet *bullet = game->bulletstack.bullets;
+        if (bullet->dead)
+            continue;
+
+        Vector2 velocity = Vector2Scale(bullet->direction, BULLET_VELOCITY);
+        bullet->position = Vector2Add(bullet->position, Vector2Scale(velocity, GetFrameTime()));
+
+        if (bullet->position.x < -20 || bullet->position.x > GetScreenWidth() + 20 ||
+            bullet->position.y < -20 || bullet->position.y > GetScreenHeight() + 20)
+        {
+            bullet->dead = true;
+        }
+
+        if (bullet->dead)
+            continue;
+
+    }
+
 
     return gameover;
 }
