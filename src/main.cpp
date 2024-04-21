@@ -174,6 +174,12 @@ int main(int argc, char **argv)
 
     while (!WindowShouldClose())
     {
+        if (gameover && IsKeyPressed(KEY_R))
+        {
+          gameover = false;
+          game.reset();
+        }
+
         if (!paused)
         {
             bool gameover = simulate(&game);
