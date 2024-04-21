@@ -149,6 +149,13 @@ bool simulate(Game *game)
         asteroid->position = Vector2Add(asteroid->position, Vector2Scale(asteroid->velocity, GetFrameTime()));
 
         game->asteroidslist.wrap_asteroid(asteroid);
+        bool player_hit_asteroid = game->asteroidslist.is_colliding_with_asteroids(game->player.position, asteroid);
+
+        if (player_hit_asteroid)
+        {
+            gameover = true;
+            game->asteroidslist.destroy_asteroids();
+        }
     }
 
     return gameover;
@@ -180,8 +187,10 @@ int main(int argc, char **argv)
 
         ClearBackground(Color{0, 34, 68, 100});
         // Drawing out the player, bullets, asteroids
+        if (!gameover) {
           game.player.draw_player();
           DrawText(TextFormat("Score: %d", game.score), 0, 0, 64, BLUE);
+        }
 
         game.bulletstack.draw_bullets();
         game.asteroidslist.draw_asteroids();
