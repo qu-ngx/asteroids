@@ -174,6 +174,11 @@ int main(int argc, char **argv)
 
     while (!WindowShouldClose())
     {
+        if (IsKeyPressed(KEY_P) && !gameover)
+        {
+            paused = !paused;
+        }
+
         if (gameover && IsKeyPressed(KEY_R))
         {
           gameover = false;
@@ -200,6 +205,14 @@ int main(int argc, char **argv)
 
         game.bulletstack.draw_bullets();
         game.asteroidslist.draw_asteroids();
+
+
+        if (paused)
+        {
+            int text_size = 64;
+            int text_width = MeasureText("Paused", text_size);
+            DrawText("Paused", GetScreenWidth() / 2 - text_width / 2.0, GetScreenHeight() / 2 - text_size / 2.0, text_size, Color{0, 234, 255, 100});
+        }
 
         if (gameover)
         {
